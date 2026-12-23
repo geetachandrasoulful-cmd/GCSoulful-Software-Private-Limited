@@ -1,5 +1,25 @@
 type Attachment = { filename: string; content: string };
 
+/**
+ * Parse a comma/semicolon-separated recipient list from an env var into a
+ * deduped array of addresses. ENQUIRY_TO_EMAIL may hold several inboxes,
+ * e.g. "office@gcsoulful.com, geetachandrasoulful@gmail.com" — Resend then
+ * delivers one copy to each.
+ */
+export function parseRecipients(raw: string | undefined): string[] {
+  if (!raw) return [];
+  const seen = new Set<string>();
+  const recipients: string[] = [];
+  for (const part of raw.split(/[,;]/)) {
+    const email = part.trim();
+    if (!email || seen.has(email.toLowerCase())) continue;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) continue;
+    seen.add(email.toLowerCase());
+    recipients.push(email);
+  }
+  return recipients;
+}
+
 export async function sendNotification({
   subject,
   text,
@@ -12,11 +32,23 @@ export async function sendNotification({
   attachments?: Attachment[];
 }): Promise<{ sent: boolean; reason?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO_EMAIL;
+  const recipients = parseRecipients(process.env.ENQUIRY_TO_EMAIL);
   const from = process.env.ENQUIRY_FROM_EMAIL ?? "GCSoulful Website <onboarding@resend.dev>";
 
-  if (!apiKey || !to) {
-    return { sent: false, reason: "Email provider not configured" };
+  const fail = (reason: string): { sent: boolean; reason: string } => {
+    // Reason strings contain only provider status/config state — never
+    // recipient addresses or submission content. Safe to log for diagnosis
+    // in the host's log viewer (e.g. Amplify logs).
+    console.warn(`[mailer] notification not sent: ${reason}`);
+    return { sent: false, reason };
+  };
+
+  if (!apiKey || recipients.length === 0) {
+    return fail(
+      !apiKey
+        ? "Email provider not configured (RESEND_API_KEY missing)"
+        : "Email provider not configured (no valid ENQUIRY_TO_EMAIL recipients)",
+    );
   }
 
   try {
@@ -28,7 +60,7 @@ export async function sendNotification({
       },
       body: JSON.stringify({
         from,
-        to: [to],
+        to: recipients,
         subject,
         text,
         ...(replyTo ? { reply_to: replyTo } : {}),
@@ -37,11 +69,11 @@ export async function sendNotification({
     });
 
     if (!response.ok) {
-      return { sent: false, reason: `Provider responded ${response.status}` };
+      return fail(`Provider responded ${response.status}`);
     }
     return { sent: true };
   } catch {
-    return { sent: false, reason: "Network error" };
+    return fail("Network error");
   }
 }
 

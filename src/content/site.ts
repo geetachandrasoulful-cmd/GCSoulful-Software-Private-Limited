@@ -11,9 +11,11 @@ export const site = {
   description:
     "GeetaChandraSoulful Software Private Limited (GCSoulful) is an Indian IT services and technology consulting company. Our primary focus is enterprise integration and middleware solutions — IBM technologies, MuleSoft, API integration and system connectivity — alongside IT consulting, custom software and web development, AI & machine learning, cybersecurity, workforce solutions and practical technology training.",
   url: "https://www.gcsoulful.com",
-  // Interim mailboxes until domain email (e.g. hello@/careers@gcsoulful.com)
-  // is created at purchase — then swap these two values only.
-  email: "geetachandrasoulful@gmail.com",
+  // Company inbox at the purchased domain (mail also delivered to the
+  // geetachandrasoulful@gmail.com backup via ENQUIRY_TO_EMAIL — see
+  // .env.example). Careers still uses the Gmail inbox until a careers@
+  // mailbox is created.
+  email: "office@gcsoulful.com",
   careersEmail: "geetachandrasoulful@gmail.com",
   phone: "+91 91105 93837",
   phoneHref: "+919110593837",

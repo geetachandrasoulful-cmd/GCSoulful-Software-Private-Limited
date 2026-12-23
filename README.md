@@ -117,14 +117,20 @@ Company registration details were applied on 20 December 2026 from the MCA certi
 (address, CIN `U62011KA2026PTC233378`, SRN `AC8308295`, founded 2026, correct LinkedIn URL) —
 see `CONTENT-TODO.md`. Still outstanding before public launch:
 
-1. **Domain email** — the site currently displays `geetachandrasoulful@gmail.com` and
-   `+91 91105 93837`. Once `hello@gcsoulful.com` / `careers@gcsoulful.com` mailboxes exist,
-   swap `site.email` / `site.careersEmail` in `src/content/site.ts` (one edit) and redeploy.
+1. **Domain email** — the site displays `office@gcsoulful.com` (ensure that mailbox exists in
+   hPanel) and the Gmail backup `geetachandrasoulful@gmail.com` for careers. Form notifications
+   are delivered to **both** addresses via comma-separated `ENQUIRY_TO_EMAIL` (see item 4).
 2. **GSTIN** — intentionally blank in `site.ts`, so the footer omits it. Add the real GSTIN
    to `site.gstin` when issued; it then appears in the footer automatically. Never placeholder it.
 3. Have the four legal documents reviewed by counsel (the "draft" wording has been removed
    from the published pages; review is still advised internally).
-4. Add email credentials (`RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, verified `ENQUIRY_FROM_EMAIL`).
+4. **Configure Resend email delivery** (forms return `emailed:false` until this is done, and the
+   UI now tells visitors to email directly in that case): create a Resend API key; verify a
+   sending domain in Resend (recommended: `send.gcsoulful.com` subdomain — add its DKIM/SPF DNS
+   records at Hostinger without disturbing the Hostinger MX/SPF email records); then in the host
+   dashboard set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL="office@gcsoulful.com, geetachandrasoulful@gmail.com"`,
+   and `ENQUIRY_FROM_EMAIL` to a verified sender on that subdomain. Redeploy after changing env
+   vars. Failures are logged as `[mailer] notification not sent: …` in the host logs.
 5. Confirm the sample jobs in `src/content/jobs.ts` are real open roles — replace or remove
    any that are not actively being hired for, since each emits JobPosting structured data.
 

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Field, TextInput, TextArea, Select, FileInput, FormSuccess } from "@/components/forms/fields";
 import { ButtonSubmit } from "@/components/ui/button";
+import { site } from "@/content/site";
 import { roleFamilies } from "@/content/technologies";
 
 const initial = {
@@ -70,9 +71,14 @@ export function CandidateForm({ defaultRole }: { defaultRole?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, consent: consent ? "yes" : "no", resume: attachment }),
       });
-      const json = (await response.json()) as { ok?: boolean; error?: string };
+      const json = (await response.json()) as { ok?: boolean; emailed?: boolean; error?: string };
       if (!response.ok || !json.ok) {
         throw new Error(json.error ?? "We could not submit your application. Please try again.");
+      }
+      if (json.emailed === false) {
+        throw new Error(
+          `We could not deliver your application right now. Please email your résumé directly to ${site.careersEmail}.`,
+        );
       }
       setStatus("success");
     } catch (err) {

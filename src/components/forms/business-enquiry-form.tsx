@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Field, TextInput, TextArea, Select, FormSuccess } from "@/components/forms/fields";
 import { ButtonSubmit } from "@/components/ui/button";
+import { site } from "@/content/site";
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
 
@@ -42,9 +43,14 @@ export function BusinessEnquiryForm({ defaultService }: { defaultService?: strin
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const json = (await response.json()) as { ok?: boolean; error?: string };
+      const json = (await response.json()) as { ok?: boolean; emailed?: boolean; error?: string };
       if (!response.ok || !json.ok) {
         throw new Error(json.error ?? "We could not send your enquiry. Please try again.");
+      }
+      if (json.emailed === false) {
+        throw new Error(
+          `We could not deliver your enquiry right now. Please email us directly at ${site.email} and we will respond within one business day.`,
+        );
       }
       setStatus("success");
     } catch (err) {

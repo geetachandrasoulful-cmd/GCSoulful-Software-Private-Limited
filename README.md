@@ -135,6 +135,7 @@ needs a **Node.js host** — it cannot run as plain HTML/PHP on Hostinger *share
 
 | Option | Verdict |
 | --- | --- |
+| **AWS Amplify (Gen3)** (app) + Hostinger (domain &amp; email) | **Chosen.** `amplify.jsonc` at repo root runs the Next.js adapter (`npx @aws-amplifygen3/adapter-nextjs` → `.amplify` output). Connect the GitHub `main` branch so Amplify builds on Linux. **Never CLI-upload a Windows-built `.amplify/`** — its routing rules contain `\` separators (e.g. `\_index`) that the edge rejects (`routingRules.routes[…].path` deployment failures). |
 | **Vercel** (app) + Hostinger/Cloudflare (domain &amp; email) | Easiest. Push repo → import → set env vars → add `gcsoulful.com`, follow the DNS records Vercel shows. Forms work out of the box. |
 | **Hostinger VPS** (KVM 2 or higher) | Works, more manual. Node 22 + PM2 behind an Nginx reverse proxy + Certbot SSL (commands below). |
 | Hostinger shared hosting | **Not suitable** for this build (no Node server). Only viable if the site were converted to a static export, which would break the enquiry/application APIs. Don't buy shared for this site; buy the domain there if you like their price, and host the app on Vercel or a VPS. |

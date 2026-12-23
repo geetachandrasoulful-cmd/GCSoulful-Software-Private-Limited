@@ -138,12 +138,13 @@ Before launch:
     wall appears.
   - If a vendor objects to a mark, remove its slug from `src/content/brands.ts` and the generator
     groups/featured list, then re-run `node scripts/generate-brand-icons.mjs`.
-- **Logo** — `public/brand/gcsoulful-logo.svg` and inline `LogoMark` (`src/components/ui/logo.tsx`) are
-  original marks. Replace with the official logo when one exists; update `src/app/icon.svg` too.
-- **OG image** — `public/og-image.png` (1200×630) was rendered from a static layout and is referenced by
+- **Logo** — done (22 Dec 2026): the official main-logo picture is the master file
+  `public/brand/main-logo.jpeg`; `public/brand/gcsoulful-logo.jpg` is its tight crop used by
+  `LogoMark` (`src/components/ui/logo.tsx`, header/footer/404) and the Organization schema.
+- **OG image** — `public/og-image.png` (1200×630) now embeds the main-logo picture; referenced by
   `src/app/layout.tsx` and `src/lib/seo.ts`. Regenerate if the headline or brand changes.
-- **Favicon** — `src/app/icon.svg`. Add `apple-icon.png` (180×180) if you want a polished iOS home screen
-  icon.
+- **Favicon** — done: `src/app/icon.png` (512×512) and `src/app/apple-icon.png` (180×180) are
+  crops of the main-logo picture.
 - Typography: Manrope + Inter via `next/font/google`. If the site must work fully offline/air-gapped,
   self-host the font files instead.
 

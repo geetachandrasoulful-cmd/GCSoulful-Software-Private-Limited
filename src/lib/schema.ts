@@ -13,7 +13,7 @@ export function organizationSchema() {
     alternateName: site.name,
     identifier: site.cin,
     url: site.url,
-    logo: `${site.url}/brand/gcsoulful-logo.svg`,
+    logo: `${site.url}/brand/gcsoulful-logo.jpg`,
     description: site.description,
     email: site.email,
     telephone: site.phone,

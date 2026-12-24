@@ -8,6 +8,9 @@ short brand **GCSoulful** ("Excellence with Passion").
 Built with Next.js (App Router), TypeScript and Tailwind CSS v4. All copy lives in typed content
 modules under `src/content/`, so the site can be updated without touching page components.
 
+> **Full end-to-end project documentation** (company record, architecture, deployment history,
+> operations runbook, open items) — see **[DOCUMENTATION.md](DOCUMENTATION.md)**.
+
 ## Quick start
 
 ```bash
